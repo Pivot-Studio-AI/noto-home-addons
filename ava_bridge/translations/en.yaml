@@ -1,0 +1,4 @@
+configuration:
+  pairing_code:
+    name: Pairing code
+    description: Paste the single-use pairing code from Noto. Leave blank after connecting.
