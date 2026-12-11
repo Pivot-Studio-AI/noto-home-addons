@@ -12,6 +12,10 @@
 
 In Home Assistant, open **Settings → Voice assistants → Expose** and choose the entities to share with voice assistants. Ava can only see and control exposed entities and refuses requests for non-exposed entities. Noto asks for confirmation before acting on locks, alarm panels, valves, sirens, and garage, gate, or door covers.
 
+Exposed devices from the Template and Universal integrations appear in Noto, along with exposed scripts, scenes and automations. You can't control them through Noto yet because the bridge can't verify what they act on.
+
+Switch as X devices can be controlled. The bridge reads which switch the device wraps from Home Assistant and allows control when that switch is exposed too, or when Home Assistant hid it for the wrapper (its default when you create one). If the switch belongs to a group, or you hid or unexposed it yourself, the device shows as not controllable. A device that wraps a switch group is controllable only when the group and every switch in it are exposed. A wrapped switch that controls a lock, alarm, garage or gate needs confirmation in Noto.
+
 ## Disconnect or reconnect
 
 Revoke the bridge in Noto's Home settings. The add-on forgets its credential and shows “Disconnected, re-pair.” Request a fresh code in Noto, paste it into **Pairing code**, save, and restart the add-on. Re-pairing issues a new credential.
