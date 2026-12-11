@@ -6,7 +6,7 @@
 2. Install **Noto Home Bridge**.
 3. In Noto, open **Settings → Home → Connect Home Assistant**. This Noto menu path is provisional. Request a pairing code when you're ready to start the bridge.
 4. Paste the code into **Pairing code** in the add-on's **Configuration** tab. Save the settings and start the add-on.
-5. Check the **Logs** tab for “connected.” Once paired, clear the code from Configuration. The bridge keeps its credential across restarts.
+5. Open the **Log** tab. A successful start shows “Paired with Noto” and then “connected to Noto.” Once paired, clear the code from Configuration. The bridge keeps its credential across restarts.
 
 ## Choose what Ava can control
 
@@ -21,6 +21,21 @@ Switch as X devices can be controlled. The bridge reads which switch the device 
 Revoke the bridge in Noto's Home settings. The add-on forgets its credential and shows “Disconnected, re-pair.” Request a fresh code in Noto, paste it into **Pairing code**, save, and restart the add-on. Re-pairing issues a new credential.
 
 ## Troubleshooting
+
+Pairing messages in the **Log** tab start with `[ava-bridge pairing]`. The pairing code is never logged.
+
+| Log message (starts with) | What to do |
+| --- | --- |
+| Waiting for a pairing code. | Request a code in Noto, paste it into **Pairing code**, save, and restart the add-on. |
+| Pairing with Noto using the configured pairing code. | Pairing is in progress. Wait for the next message. |
+| Paired with Noto (household …, bridge …). | Pairing worked. Clear the code from Configuration. “connected to Noto.” follows. |
+| Pairing failed: Pairing code is invalid, expired or already used. … | Request a fresh code in Noto (codes last ten minutes and work once), paste it, save, and restart the add-on. |
+| Pairing failed: Noto rejected the pairing request. … | Check that the code was copied whole, then try a fresh code and restart the add-on. |
+| Pairing failed: Noto did not accept the pairing request. … | Check that Home Assistant can reach `https://api.asknoto.app`, then try a fresh code and restart the add-on. |
+| Pairing failed: Could not exchange or save the pairing credential. … | Check the network as above and that the add-on has free disk space, then try a fresh code and restart the add-on. |
+| Pairing failed: … Retrying in …s. | Noto is busy or Home Assistant is still starting. The add-on retries on its own. |
+| Already paired; the configured pairing code is not used. | Nothing is wrong. Clear the code from Configuration. |
+| Noto revoked this bridge. … | The bridge was disconnected in Noto. Re-pair with a fresh code as described above. |
 
 - Pairing codes have eight symbols, displayed as `XXXX-XXXX`. Noto ignores case, spaces, and hyphens. A code expires after ten minutes and can be used once.
 - If the bridge connects but devices are missing, check the voice assistant exposure list. Update Home Assistant if your version lacks exposure list support.
