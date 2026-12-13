@@ -1,0 +1,25 @@
+services:
+  ava-bridge:
+    image: ghcr.io/pivot-studio-ai/noto-home-bridge:1.2.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AVA_CONNECT_PORT: "8099"
+      AVA_CONNECT_BIND: "0.0.0.0"
+    # Listen on the container interface while publishing only to the host loopback.
+    ports: ["127.0.0.1:8099:8099"]
+    volumes:
+      - ava-bridge-state:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8124/healthz', timeout=3).close()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  ava-bridge-state:
