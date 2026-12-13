@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The Log tab records each change to the devices Ava can use: the revision and how many devices are allowed. Device names are never logged.
+- Docker installs no longer log a startup warning about the Ava voice contract.
+
 ## 1.2.0
 
 - Choose which Home Assistant devices Ava can use in Noto’s Home tab. Paired bridges enforce that selection locally.
