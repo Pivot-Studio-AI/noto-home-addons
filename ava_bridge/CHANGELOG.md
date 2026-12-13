@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- Choose which Home Assistant devices Ava can use in Noto’s Home tab. Paired bridges enforce that selection locally.
+
+## 1.1.0
+
+- Pair directly from **Connect to Noto** in Home Assistant or the opt-in Docker page. Approve the request in Noto and connect without restarting the bridge.
+- The configured pairing code still works as a fallback.
+
 ## 1.0.3
 
 - The Log tab now shows pairing progress: waiting for a pairing code, pairing, paired, why pairing failed, connected, and when Noto revokes the bridge. The pairing code is never logged.
