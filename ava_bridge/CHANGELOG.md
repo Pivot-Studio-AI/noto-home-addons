@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Scenes and scripts can be allowed in Noto when the bridge can tell exactly which devices they control; Noto checks each of those devices.
+
 ## 1.2.1
 
 - The Log tab records each change to the devices Ava can use: the revision and how many devices are allowed. Device names are never logged.
