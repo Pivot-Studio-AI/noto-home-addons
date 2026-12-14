@@ -1,6 +1,6 @@
 services:
   ava-bridge:
-    image: ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.0
+    image: ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.1
     restart: unless-stopped
     env_file: .env
     environment:

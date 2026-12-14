@@ -8,7 +8,7 @@ Run the Noto Home Bridge alongside Home Assistant Container or Core. It uses the
 - The bridge container needs access to Home Assistant and outbound HTTPS and WebSockets to `api.asknoto.app`.
 - After pairing, open the **Home** tab in Noto and choose which Home Assistant devices Ava can use. Until the bridge receives a device selection, it uses Home Assistant’s **Expose** settings. Noto asks for confirmation before acting on locks, alarm panels, valves, sirens, and garage, gate, or door covers.
 
-The multi-architecture image is `ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.0`. It supports x86-64 (`linux/amd64`) and ARM64 (`linux/arm64`). The corresponding per-architecture images are `ghcr.io/pivot-studio-ai/noto-home-bridge-amd64:1.4.0` and `ghcr.io/pivot-studio-ai/noto-home-bridge-aarch64:1.4.0`.
+The multi-architecture image is `ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.1`. It supports x86-64 (`linux/amd64`) and ARM64 (`linux/arm64`). The corresponding per-architecture images are `ghcr.io/pivot-studio-ai/noto-home-bridge-amd64:1.4.1` and `ghcr.io/pivot-studio-ai/noto-home-bridge-aarch64:1.4.1`.
 
 ## Choose the Home Assistant URL
 
@@ -71,7 +71,7 @@ docker run -d --name ava-bridge \
   --mount type=volume,source=ava-bridge-state,target=/data \
   --health-cmd "python -c \"from urllib.request import urlopen; urlopen('http://127.0.0.1:8124/healthz', timeout=3).close()\"" \
   --health-interval 30s --health-timeout 5s --health-retries 3 --health-start-period 15s \
-  ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.0
+  ghcr.io/pivot-studio-ai/noto-home-bridge:1.4.1
 docker logs -f ava-bridge
 ```
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Camera stills now work for cameras that Home Assistant labels as `image/jpg`, such as the demo camera.
+
 ## 1.4.0
 
 - The Home tab in Noto can show a still image from cameras you allow.
