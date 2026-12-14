@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- The Home tab in Noto can show a still image from cameras you allow.
+
 ## 1.3.0
 
 - Scenes and scripts can be allowed in Noto when the bridge can tell exactly which devices they control; Noto checks each of those devices.
